@@ -448,14 +448,17 @@ height: 100vh;
   color: var(--clr-stroke-storng);
 
 }
-
+.icon-img{
+  width: 96px;
+  height: 64px;
+}
 
 
 /*hero*/
 .hero {
   width: 100%;
   height: 80vh;
-  padding-block: 32px;
+  padding-block: 2px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -554,7 +557,7 @@ width: 100%;
     width: 100%;
     background: transparent;
     transform: scale(1.1);
-    border: 1.5px solid var(--clr-brand);
+    border: 2px solid var(--clr-brand);
   }
 }
 

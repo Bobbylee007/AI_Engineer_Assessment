@@ -1,18 +1,45 @@
 import React from 'react'
 import {FaCloudSun } from "react-icons/fa";
 import { Link } from "react-router-dom";
+import Loading from "../components/Loading"
+import { useGlobalContext } from '../context/context';
 
 
 const Hero = () => {
+  const { currentWeather,loading } = useGlobalContext();
+  if(loading){
+    return <Loading />;
+  }
+  if (!currentWeather) {
+    return <p className="flex-center">Loading weather...</p>;
+  }
+  
+    const {
+      name,
+      main: { temp, feels_like, temp_min, temp_max },
+      sys: { sunrise, sunset },
+      weather: [{ description, icon }],
+      dt,
+    } = currentWeather;
+
+
   return (
     <div className="hero">
       <div className="hero-text">
-        <h1>15&deg;</h1>
-        <div className="flex-in">
-          <h6>partly sunny</h6>
+        <h1>{name}</h1>
+        <p>{new Date(dt * 1000).toLocaleTimeString()}</p>
 
+        <h3>{temp}&deg;</h3>
+        <h6>{description}</h6>
+        {/* <img
+          src={`https://openweathermap.org/img/wn/${icon}@2x.png`}
+          alt={icon.description}
+          className="icon-img"
+        /> */}
+        <div className="flex-in">
           <FaCloudSun className="icon-hg" />
         </div>
+
         <div className="btn-container flex-space">
           <button className="btn btn-pri pd-bl-sm">
             <Link to="/forecase">See Forecast</Link>
@@ -25,22 +52,16 @@ const Hero = () => {
 
       <div className="hero-glass">
         <div className="glass-card">
-          <h6>
-            feel like 28&deg;
-          </h6>
+          <h6>Feels like: {feels_like}&deg;</h6>
         </div>
         <div className="glass-card">
-          <h6>
-            high 28 &deg;
-          </h6>
+          <h6>high {temp_min} &deg;</h6>
 
-          <h6>
-            low 28 &deg;
-          </h6>
+          <h6>low {temp_max} &deg;</h6>
         </div>
         <div className="glass-card">
-          <h6>sunrise 6:36 am</h6>
-          <h6>sunset 5:18 pm</h6>
+          <h6>sunrise {new Date(sunrise * 1000).toLocaleTimeString()}</h6>
+          <h6>sunset {new Date(sunset * 1000).toLocaleTimeString()}</h6>
         </div>
       </div>
     </div>

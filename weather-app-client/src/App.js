@@ -1,5 +1,5 @@
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
-import { AppProvider } from "./context";
+import { AppProvider } from "./context/context";
 
 // pags
 import "./index.css";

@@ -3,6 +3,8 @@ import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
 import Content from "../components/Content";
 import { FaBars, FaSearch } from "react-icons/fa";
+import { useGlobalContext } from "../context/context";
+
     
 
 
