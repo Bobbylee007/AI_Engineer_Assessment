@@ -22,15 +22,18 @@ const Weather = () => {
   return (
     <>
       <article className="weather-center mg-bl-xl">
-          <h3>Today's Weather</h3>
-        <div className="hour-selector">
+        <h3>Today's Weather</h3>
+
+        <div className="hour-selector flex-packed">
           {hours.map((hour) => (
             <button
               key={hour}
-              className={selectedHour === hour ? "active" : ""}
+              className={
+                selectedHour === hour ? "active btn btn-pri" : "btn pd-In-sm pd-bl-sm"
+              }
               onClick={() => setSelectedHour(hour)}
             >
-              {hour === 0 ? "Now" : `+${hour} hours`}
+              {hour === 0 ? "Now" : `+  ${hour} hours`}
             </button>
           ))}
         </div>
@@ -41,6 +44,7 @@ const Weather = () => {
             timezone={forecasts.timezone}
           />
         </div>
+
         {/* UI display hourly */}
         {/* <div className="hourly-forecast">
         {forecasts.forecast.map((item) => (

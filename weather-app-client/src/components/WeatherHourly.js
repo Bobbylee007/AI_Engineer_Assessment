@@ -9,7 +9,7 @@ import {
 } from "react-icons/fa";
 
 const HourlyForecast = ({ item, timezone, city}) => {
-     
+    
   const {
     main: { temp, humidity },
     wind: { speed },

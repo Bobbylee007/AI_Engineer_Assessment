@@ -18,7 +18,7 @@ const Home = () => {
           <FaSearch className="icon" />
         </Navbar>
         <Hero />
-        <Content />
+        {/* <Content /> */}
       </header>
     </>
   );

@@ -24,7 +24,7 @@ const ForecastsCards = () => {
         </div>
         <div className="content-day">
           {dailyForecast.map((day) => (
-            <div key={day.date} className="weather-card">
+            <div key={day.date} className="weather-card ">
               <h3>{formatForecastDate(day.date)}</h3>
 
               <div className="daily-weather-icon">

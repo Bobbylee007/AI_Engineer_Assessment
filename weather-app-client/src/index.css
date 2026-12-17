@@ -560,7 +560,10 @@ width: 100%;
     border: 2px solid var(--clr-brand);
   }
 }
-
+.hour-selector{
+  width: 100%;
+ max-width: 400px;
+}
 
 /*Content*/
 .content-hour{
@@ -571,10 +574,14 @@ width: 100%;
   margin: 32px;
   background: var(--clr-container-weak);
   display: flex;
+  flex-wrap: wrap;
   flex-direction: column;
   justify-content: center;
   align-content: start;
   align-items: center;
+}
+.wether-card{
+    flex: 1 1 260px;
 }
 .hourly{
   width: 100%;
@@ -679,3 +686,30 @@ width: 100%;
 
 
 /*=================== Responsiveness =====================*/
+@media  screen and (max-width:768px ) {
+.form-control{
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+ }
+ .input-field{
+  width: 100%;
+  .btn-form{
+  width: 100%;
+  }
+}
+
+
+
+.hour-selector {
+  width: 100%;
+  max-width: 80dvw;
+}
+
+
+.content-day{
+  display: flex;
+  flex-direction: column;
+}
+
+}
