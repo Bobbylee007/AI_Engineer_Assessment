@@ -14,7 +14,11 @@ const Weather = () => {
   }
   // Validate forecast data
   if (!forecasts?.forecast?.length) {
-    return <h3>No weather report found for this search.</h3>;
+    return (
+      <div className="flex-center pd-In-rg ">
+        <h3>No weather report found for this search.</h3>
+      </div>
+    );
   }
 
   // Get available forecast options
