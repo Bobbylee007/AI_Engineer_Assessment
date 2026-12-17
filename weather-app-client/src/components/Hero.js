@@ -6,14 +6,15 @@ import { useGlobalContext } from '../context/context';
 
 
 const Hero = () => {
-  const { currentWeather,loading } = useGlobalContext();
+  const { currentWeather, loading} = useGlobalContext();
   if(loading){
     return <Loading />;
   }
   if (!currentWeather) {
     return <p className="flex-center">Loading weather...</p>;
   }
-  
+   
+
     const {
       name,
       main: { temp, feels_like, temp_min, temp_max },
@@ -29,7 +30,7 @@ const Hero = () => {
         <h1>{name}</h1>
         <p>{new Date(dt * 1000).toLocaleTimeString()}</p>
 
-        <h3>{temp}&deg;</h3>
+        <h3>{Math.round(temp)}&deg;</h3>
         <h6>{description}</h6>
         {/* <img
           src={`https://openweathermap.org/img/wn/${icon}@2x.png`}

@@ -18,9 +18,9 @@ const AppContext = React.createContext();
 const AppProvider = ({ children }) => {
   // state value
   const [loading, setLoading] = useState(true);
-  const [searchTerm, setSearchTerm] = useState("london");
+  const [searchTerm, setSearchTerm] = useState("");
   const [location, setLocation] = useState(null);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState({});
   const [currentWeather, setCurrentWeather] = useState(null);
   const [forecasts, setForecasts] = useState({
    location:"",
@@ -60,6 +60,8 @@ const AppProvider = ({ children }) => {
       );
       if (!response.ok) {
         throw new Error("Failed to fetch current weather");
+      }else{
+        setCurrentWeather(null)
       }
       const data = await response.json();
       // console.log(data);
@@ -84,8 +86,9 @@ const AppProvider = ({ children }) => {
 
       // state update
       setForecasts({
-        location: city,
-        forecases: list,
+        location: data.city,
+        forecast: data.list,
+        timezone: data.city.timezone,
       });
 
       setLoading(false);
@@ -106,7 +109,7 @@ useEffect(() => {
 }, [location]);
 
   useEffect(() => {
-   fetchForecast();
+    fetchForecast();
   }, [searchTerm]);
 
   return (

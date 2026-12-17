@@ -1,14 +1,17 @@
 import React from 'react'
 import Navbar from '../components/Navbar'
 import SearchForm from '../components/SearchForm';
-import WeatherCards from '../components/WeatherCards';
+import Weather from "../components/Weather";
+import ForecastsCards from "../components/ForecastsCards";
+
 
 const Forecase = () => {
   return (
     <>
       <Navbar main_nav="navbar" />
-      <SearchForm item='Forecase'/>
-      <WeatherCards />
+      <SearchForm item="Forecase" />
+      <Weather />
+      <ForecastsCards />
     </>
   );
 }
